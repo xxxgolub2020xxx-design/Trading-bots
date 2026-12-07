@@ -53,3 +53,4 @@ for asset in CRYPTO_ASSETS:
         send_to_crypto_telegram(signal)
     time.sleep(2)
 print("Сканування крипти завершено.")
+send_to_crypto_telegram("🔔 Тест зв'язку з GitHub: крипто-бот успішно працює!")
