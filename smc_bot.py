@@ -64,4 +64,3 @@ for asset in SMC_ASSETS:
     time.sleep(2)
 
 print("Сканирование SMC завершено.")
-send_to_smc_telegram("🔔 Тест связи: SMC-бот успешно подключен к каналу Smart Maney!")
