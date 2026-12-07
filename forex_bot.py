@@ -48,4 +48,3 @@ for asset in FOREX_ASSETS:
         send_to_forex_telegram(signal)
     time.sleep(2)
 print("Сканування форексу завершено.")
-send_to_forex_telegram("🔔 Тест зв'язку з GitHub: форекс-бот успішно працює!")
