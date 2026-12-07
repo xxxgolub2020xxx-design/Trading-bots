@@ -26,3 +26,6 @@ jobs:
 
       - name: Run Forex Bot
         run: python forex_bot.py
+
+      - name: Run SMC Bot
+        run: python smc_bot.py
