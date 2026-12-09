@@ -5,7 +5,7 @@ from datetime import datetime
 
 TELEGRAM_TOKEN = "9155352771:AAEJ0YceiYsD8lIIz9ehv-fMCmgFCtzrpCM"
 SMC_CHAT_ID = "-1006081650130"
-GEMINI_API_KEY = "AQ.Ab8RN6ITV2D-2InPwFILS3pd-cpKRiLwNRPMAwsN8QaamfgCAw"
+GEMINI_API_KEY = "AQ.Ab8RN6JRRAEVt_Avehd_tmVUG-TpdPT8UfRXCo4-3kDUwbDwMQ"
 
 genai.configure(api_key=GEMINI_API_KEY)
 model = genai.GenerativeModel('gemini-1.5-flash')
