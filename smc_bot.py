@@ -8,7 +8,7 @@ SMC_CHAT_ID = "-1006081650130"
 GROQ_API_KEY = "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"
 
 client = Groq(api_key=GROQ_API_KEY)
-MODEL_NAME = "llama-3.1-8b-instant"
+MODEL_NAME = "openai/gpt-oss-20b"
 
 SMC_ASSETS = ["XAUUSD (Gold)", "EURUSD", "BTCUSDT", "ETHUSDT"]
 
