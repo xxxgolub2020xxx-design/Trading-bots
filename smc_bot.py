@@ -5,7 +5,7 @@ from datetime import datetime
 
 TELEGRAM_TOKEN = "9155352771:AAEJ0YceiYsD8lIIz9ehv-fMCmgFCtzrpCM"
 SMC_CHAT_ID = "-1006081650130"
-GROQ_API_KEY = "ВСТАВ_СЮДИ_GROQ_КЛЮЧ"
+GROQ_API_KEY = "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"
 
 client = Groq(api_key=GROQ_API_KEY)
 MODEL_NAME = "llama-3.1-8b-instant"
