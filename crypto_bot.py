@@ -5,7 +5,7 @@ from datetime import datetime
 
 TELEGRAM_TOKEN = "9155352771:AAEJ0YceiYsD8lIIz9ehv-fMCmgFCtzrpCM"
 CRYPTO_CHAT_ID = "-1005822909266"
-GEMINI_API_KEY = "AQ.Ab8RN6Jya5LPNED_miZhLkQQjCw5YS75U8xWbhgULnjyCBBbwg"
+GEMINI_API_KEY = "AQ.Ab8RN6KrIC7UL0dbOrruGqXM8l5ROXlA1PS2b9lAVct2AJaktA"
 
 client = genai.Client(api_key=GEMINI_API_KEY)
 
