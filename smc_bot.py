@@ -1,13 +1,14 @@
 import requests
-from google import genai
+from groq import Groq
 import time
 from datetime import datetime
 
 TELEGRAM_TOKEN = "9155352771:AAEJ0YceiYsD8lIIz9ehv-fMCmgFCtzrpCM"
 SMC_CHAT_ID = "-1006081650130"
-GEMINI_API_KEY = "AQ.Ab8RN6KrIC7UL0dbOrruGqXM8l5ROXlA1PS2b9lAVct2AJaktA"
+GROQ_API_KEY = "ВСТАВ_СЮДИ_GROQ_КЛЮЧ"
 
-client = genai.Client(api_key=GEMINI_API_KEY)
+client = Groq(api_key=GROQ_API_KEY)
+MODEL_NAME = "llama-3.1-8b-instant"
 
 SMC_ASSETS = ["XAUUSD (Gold)", "EURUSD", "BTCUSDT", "ETHUSDT"]
 
@@ -41,11 +42,12 @@ def analyze_smc(asset):
 🛑 Stop Loss: ...
 """
     try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
+        response = client.chat.completions.create(
+            model=MODEL_NAME,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.3
         )
-        return response.text
+        return response.choices[0].message.content
     except Exception as e:
         return f"Помилка аналізу {asset}: {e}"
 
