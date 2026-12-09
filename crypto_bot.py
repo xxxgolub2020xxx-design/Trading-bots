@@ -1,5 +1,5 @@
 import requests
-import google.generativeai as genai
+from google import genai
 import time
 from datetime import datetime
 
@@ -7,8 +7,7 @@ TELEGRAM_TOKEN = "9155352771:AAEJ0YceiYsD8lIIz9ehv-fMCmgFCtzrpCM"
 CRYPTO_CHAT_ID = "-1005822909266"
 GEMINI_API_KEY = "AQ.Ab8RN6JRRAEVt_Avehd_tmVUG-TpdPT8UfRXCo4-3kDUwbDwMQ"
 
-genai.configure(api_key=GEMINI_API_KEY)
-model = genai.GenerativeModel('gemini-1.5-flash')
+client = genai.Client(api_key=GEMINI_API_KEY)
 
 CRYPTO_ASSETS = [
     "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT",
@@ -44,7 +43,10 @@ Take Profit: ...
 Stop Loss: ...
 """
     try:
-        response = model.generate_content(prompt)
+        response = client.models.generate_content(
+            model="gemini-2.5-flash",
+            contents=prompt
+        )
         return response.text
     except Exception as e:
         return f"Помилка аналізу {asset}: {e}"
