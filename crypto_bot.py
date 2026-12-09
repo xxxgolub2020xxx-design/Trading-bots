@@ -1,13 +1,14 @@
 import requests
-from google import genai
+from groq import Groq
 import time
 from datetime import datetime
 
 TELEGRAM_TOKEN = "9155352771:AAEJ0YceiYsD8lIIz9ehv-fMCmgFCtzrpCM"
 CRYPTO_CHAT_ID = "-1005822909266"
-GEMINI_API_KEY = "AQ.Ab8RN6I1vdps4T3X9FQJh08SVgQNr9RuCYkiAklhnmtQmAx22Q"
+GROQ_API_KEY = "ВСТАВ_СЮДИ_GROQ_КЛЮЧ"
 
-client = genai.Client(api_key=GEMINI_API_KEY)
+client = Groq(api_key=GROQ_API_KEY)
+MODEL_NAME = "llama-3.1-8b-instant"
 
 CRYPTO_ASSETS = [
     "BTCUSDT", "ETHUSDT", "SOLUSDT", "XRPUSDT", "ADAUSDT",
@@ -43,11 +44,12 @@ Take Profit: ...
 Stop Loss: ...
 """
     try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt
+        response = client.chat.completions.create(
+            model=MODEL_NAME,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0.3
         )
-        return response.text
+        return response.choices[0].message.content
     except Exception as e:
         return f"Помилка аналізу {asset}: {e}"
 
